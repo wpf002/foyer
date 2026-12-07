@@ -12,6 +12,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # Placeholder for Prisma's env("DATABASE_URL"); no step connects to it.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/foyer_ci
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
