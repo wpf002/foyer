@@ -12,6 +12,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      # Placeholder for Prisma's env("DATABASE_URL"); no step connects to it.
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/foyer_ci
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -23,6 +26,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:validate
+      # typecheck imports the generated client (packages/db/generated), which @foyer/db#build makes later
+      - run: pnpm db:generate
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm build
